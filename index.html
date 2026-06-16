@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zagwe's Restaurant — Authentic Ethiopian &amp; Eritrean · Eugene, OR</title>
+<meta name="description" content="Zagwe's is a family-run Ethiopian & Eritrean restaurant in Eugene's Whiteaker neighborhood — doro wat, beef & lamb tibs, shiro, vegetarian combos, and house-made injera and tej. From the Makeda's Cuisine food cart." />
+<meta name="theme-color" content="#1e1410" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="restaurant.restaurant" />
+<meta property="og:title" content="Zagwe's Restaurant — Authentic Ethiopian &amp; Eritrean · Eugene, OR" />
+<meta property="og:description" content="Family-run Ethiopian & Eritrean in Eugene's Whiteaker — doro wat, tibs, shiro, veggie combos, house-made injera and tej, and coffee from the source." />
+<meta property="og:image" content="https://images.unsplash.com/photo-1765338915553-6e02fe63ff4f?auto=format&fit=crop&w=1200&q=80" />
+<meta property="og:locale" content="en_US" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link rel="preload" as="image" fetchpriority="high"
+  href="https://images.unsplash.com/photo-1765338915553-6e02fe63ff4f?auto=format&fit=crop&w=1900&q=80" />
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Instrument+Sans:wght@400;500;600;700&family=Sacramento&display=swap" rel="stylesheet" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Zagwe's Restaurant",
+  "description": "Family-run authentic Ethiopian and Eritrean restaurant in Eugene, OR — doro wat, beef and lamb tibs, shiro, vegetarian combinations, house-made injera and tej, served family-style. From the founders of the Makeda's Cuisine food cart.",
+  "image": "https://images.unsplash.com/photo-1765338915553-6e02fe63ff4f?auto=format&fit=crop&w=1200&q=80",
+  "servesCuisine": ["Ethiopian", "Eritrean", "African"],
+  "telephone": "+1-458-319-7061",
+  "address": {"@type":"PostalAddress","streetAddress":"255 Madison St","addressLocality":"Eugene","addressRegion":"OR","postalCode":"97402","addressCountry":"US"},
+  "openingHours": ["Mo-Fr 11:00-15:00"],
+  "priceRange": "$$"
+}
+</script>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<style>
+  :root{
+    --ink:#1e1410; --espresso:#2a1c14; --bark:#3a2618;
+    --berbere:#c0392b; --berbere-dk:#97271c;
+    --gold:#d99a2b; --amber:#ecbb5a; --green:#3a7d44; --green-2:#4f9558;
+    --injera:#d9c9a3; --cream:#f4ecdb; --linen:#faf3e4;
+    --line:rgba(244,236,219,.14);
+    --display:"Rozha One",Georgia,serif;
+    --sans:"Instrument Sans",system-ui,sans-serif;
+    --script:"Sacramento",cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  section{scroll-margin-top:90px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+  .eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+  h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.06;letter-spacing:0}
+  .script{font-family:var(--script);font-weight:400}
+
+  .reveal{opacity:0;transform:translateY(40px);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s ease}
+  .reveal.in{opacity:1;transform:none;filter:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+  /* ---------- SIGNATURE: tibeb (woven flag-color) band ---------- */
+  .tibeb{height:44px;
+    background:
+      repeating-linear-gradient(45deg, rgba(244,236,219,.5) 0 2px, transparent 2px 15px),
+      repeating-linear-gradient(-45deg, rgba(244,236,219,.5) 0 2px, transparent 2px 15px),
+      linear-gradient(180deg, var(--green) 0 34%, var(--gold) 34% 66%, var(--berbere) 66% 100%);
+    box-shadow:inset 0 3px 0 rgba(0,0,0,.18),inset 0 -3px 0 rgba(0,0,0,.18)}
+
+  /* ---------- NAV ---------- */
+  header{position:fixed;inset:0 0 auto;z-index:60;transition:background .4s,backdrop-filter .4s,box-shadow .4s}
+  header.solid,header.menu-open{background:rgba(30,20,16,.93);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:74px;color:var(--cream);gap:14px}
+  .brand{font-family:var(--display);font-size:1.34rem;display:flex;align-items:center;gap:11px;line-height:1;min-width:0}
+  .brand .mark{width:27px;height:27px;color:var(--amber);flex:none}
+  .brand>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .brand small{display:block;font-family:var(--sans);font-weight:700;font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green-2);margin-top:4px}
+  .nav-links{display:flex;gap:28px;font-size:.92rem;font-weight:600}
+  .nav-links a{opacity:.82;transition:opacity .2s}.nav-links a:hover{opacity:1}
+  .nav-cta{background:var(--berbere);color:#fff;padding:11px 18px;border-radius:8px;font-weight:700;font-size:.84rem;transition:all .25s;white-space:nowrap;flex:none}
+  .nav-cta:hover{background:var(--gold);color:var(--ink)}
+  .nav-toggle{display:none;background:none;border:0;color:var(--cream);width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer;border-radius:10px;flex:none;-webkit-tap-highlight-color:transparent}
+  .nav-toggle svg{width:26px;height:26px}
+  .nav-toggle .ic-close{display:none}
+  header.menu-open .nav-toggle .ic-open{display:none}
+  header.menu-open .nav-toggle .ic-close{display:block}
+  .mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(30,20,16,.98);backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 26px 54px -22px rgba(0,0,0,.75)}
+  header.menu-open .mobile-menu{display:block}
+  .mobile-menu a{display:block;padding:15px 26px;font-weight:600;font-size:1.05rem;color:var(--cream);border-bottom:1px solid var(--line)}
+  .mobile-menu .m-cta{margin:16px 22px 20px;padding:15px 22px;text-align:center;background:var(--berbere);color:#fff;border-radius:10px;border-bottom:0;font-weight:700;box-shadow:0 14px 30px -14px rgba(192,57,43,.9)}
+  @media(max-width:880px){.nav-links{display:none}.nav-cta{display:none}.nav-toggle{display:flex}.scroll-hint{display:none}}
+  @media(max-width:360px){.brand small{display:none}}
+
+  /* ---------- HERO with live 3D ---------- */
+  .hero{position:relative;height:100svh;overflow:hidden;color:var(--cream)}
+  .hero-photo{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;
+    background-image:url("https://images.unsplash.com/photo-1765338915553-6e02fe63ff4f?auto=format&fit=crop&w=1900&q=80");
+    will-change:transform}
+  .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,16,.62),rgba(30,20,16,.5) 36%,rgba(30,20,16,.96))}
+  #bean-canvas{position:absolute;inset:0;z-index:1;display:block;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+  #bean-canvas.ready{opacity:.74}
+  .hero-glow{position:absolute;z-index:1;left:0;top:0;width:520px;height:520px;pointer-events:none;border-radius:50%;
+    background:radial-gradient(circle,rgba(236,187,90,.2),rgba(192,57,43,.1) 42%,transparent 70%);
+    mix-blend-mode:screen;opacity:0;transition:opacity .55s ease;will-change:transform;filter:blur(8px)}
+  .hero-content{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;will-change:transform,opacity}
+  .hero-content .wrap{padding-bottom:9vh;width:100%}
+  .hero .kicker{font-family:var(--script);font-size:clamp(1.8rem,3.6vw,2.8rem);color:var(--amber);display:inline-block;margin-bottom:0;line-height:1}
+  .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(2.7rem,8vw,6.2rem);line-height:1.0;letter-spacing:0;max-width:15ch;margin:4px 0 22px;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+  .hero h1 .word{display:inline-block;will-change:transform,opacity}
+  .hero h1 em{font-style:normal;color:var(--amber)}
+  .hero p{font-size:clamp(1.05rem,2.1vw,1.3rem);max-width:42rem;color:rgba(244,236,219,.93)}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+  .btn{padding:15px 28px;border-radius:8px;font-weight:700;font-size:.95rem;transition:transform .25s,box-shadow .25s,background .25s;display:inline-block}
+  .btn-solid{background:var(--berbere);color:#fff;box-shadow:0 14px 34px -12px rgba(192,57,43,.9)}
+  .btn-solid:hover{transform:translateY(-3px)}
+  .btn-line{border:1px solid rgba(244,236,219,.5);color:var(--cream)}
+  .btn-line:hover{background:rgba(244,236,219,.12);transform:translateY(-3px)}
+  .scroll-hint{position:absolute;left:50%;bottom:22px;z-index:3;transform:translateX(-50%);color:rgba(244,236,219,.7);
+    font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .scroll-hint .line{width:1px;height:34px;background:linear-gradient(rgba(244,236,219,.7),transparent);animation:drop 1.8s ease-in-out infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ---------- STATS ---------- */
+  .stats{position:relative;z-index:5;margin-top:-40px;border-radius:32px 32px 0 0;
+    background:var(--green);color:var(--cream);padding:74px 0 62px;border-bottom:1px solid var(--line);
+    box-shadow:0 -34px 70px -32px rgba(0,0,0,.7)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+  .stat .n{font-family:var(--display);font-size:clamp(2rem,3.8vw,3rem);line-height:1;color:var(--amber)}
+  .stat .l{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;opacity:.85;margin-top:10px}
+  @media(max-width:680px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:34px}}
+
+  /* ---------- STORY ---------- */
+  .story{background:var(--linen);color:var(--ink);padding:124px 0}
+  .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .clip{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(30,20,16,.5);
+    clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+  .clip.in{clip-path:inset(0 0 0% 0)}
+  .clip img{width:100%;height:560px;object-fit:cover;will-change:transform}
+  .story-tag{position:absolute;bottom:18px;left:18px;background:var(--berbere);color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 18px 40px -18px rgba(0,0,0,.5)}
+  .story-tag b{font-family:var(--display);font-weight:400;font-size:1.15rem;display:block;line-height:1.15}
+  .story h2{margin:14px 0 18px}.story p{color:#4a3a2c;margin-bottom:16px;max-width:44ch}
+  .story .script{color:var(--berbere);font-size:2rem;display:inline-block}
+  @media(max-width:820px){.story-grid{grid-template-columns:1fr;gap:40px}.clip img{height:380px}}
+
+  /* ---------- PINNED SCROLLYTELLING ---------- */
+  .scrolly{position:relative;height:340vh;background:var(--ink)}
+  .scrolly .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .scrolly-media{position:absolute;width:min(70vw,820px);aspect-ratio:4/5;border-radius:24px;overflow:hidden;
+    box-shadow:0 60px 120px -40px rgba(0,0,0,.9);will-change:transform,width,border-radius}
+  .scrolly-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease;will-change:transform}
+  .scrolly-media img.on{opacity:1}
+  .scrolly-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,16,.12),rgba(30,20,16,.8));z-index:2}
+  .scrolly-caption{position:relative;z-index:3;text-align:center;color:var(--cream);max-width:32ch;padding:0 20px;will-change:transform,opacity}
+  .scrolly-caption .step{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:0;transform:translateY(30px);transition:opacity .5s ease,transform .5s ease}
+  .scrolly-caption .step.on{opacity:1;transform:none;position:relative}
+  .scrolly-caption .num{font-family:var(--script);font-size:2.1rem;color:var(--amber);line-height:1}
+  .scrolly-caption h3{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,4.3vw,2.8rem);line-height:1.1}
+  .scrolly-caption p{color:rgba(244,236,219,.84);font-size:1.05rem}
+  .scrolly-progress{position:absolute;left:0;bottom:0;height:4px;background:var(--berbere);width:0;z-index:5}
+
+  /* ---------- MENU ---------- */
+  .menu{background:var(--espresso);color:var(--cream);padding:124px 0}
+  .menu .head{max-width:620px;margin-bottom:18px}.menu h2{margin-top:12px}
+  .menu .head p{color:rgba(244,236,219,.76);margin-top:14px}
+  .menu-sub{grid-column:1/-1;display:flex;align-items:center;gap:16px;margin:34px 0 6px;color:var(--amber)}
+  .menu-sub span{font-family:var(--display);font-size:1.3rem;white-space:nowrap}
+  .menu-sub::after{content:"";flex:1;height:1px;background:var(--line)}
+  .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 40px}
+  .dish{padding:15px 0;border-bottom:1px dashed rgba(244,236,219,.16)}
+  .dish .top{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+  .dish h3{font-family:var(--sans);font-weight:700;font-size:1.12rem;line-height:1.25}
+  .dish .tag{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--amber);padding:3px 8px;border-radius:6px;white-space:nowrap;margin-left:8px}
+  .dish p{color:rgba(244,236,219,.66);font-size:.95rem;margin-top:5px}
+  .menu-note{margin-top:30px;font-size:.9rem;color:rgba(244,236,219,.62)}
+  @media(max-width:740px){.menu-grid{grid-template-columns:1fr;gap:2px}}
+
+  /* ---------- FEATURES ---------- */
+  .feats{background:var(--ink);color:var(--cream);padding:114px 0;overflow:hidden}
+  .feats .head{max-width:640px;margin-bottom:48px}.feats h2{color:var(--cream);margin-top:12px}
+  .feats .head p{color:rgba(244,236,219,.76);margin-top:14px}
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .feat{position:relative;border:1px solid var(--line);border-radius:16px;padding:34px 30px;overflow:hidden;
+    background:rgba(244,236,219,.04);transition:transform .4s,border-color .4s}
+  .feat::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .45s;
+    background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(217,154,43,.22),transparent 62%)}
+  .feat:hover{transform:translateY(-6px);border-color:rgba(217,154,43,.5)}
+  .feat:hover::before{opacity:1}
+  .feat .num{font-family:var(--display);color:var(--amber);font-size:1.5rem;position:relative}
+  .feat h3{font-family:var(--display);font-weight:400;font-size:1.32rem;margin:12px 0 10px;position:relative;line-height:1.18}
+  .feat p{color:rgba(244,236,219,.76);font-size:.98rem;position:relative}
+  @media(max-width:820px){.feat-grid{grid-template-columns:1fr}}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{background:var(--linen);color:var(--ink);padding:124px 0;overflow:hidden}
+  .gallery .head{text-align:center;max-width:560px;margin:0 auto 50px}.gallery h2{margin-top:12px}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+  .col{display:flex;flex-direction:column;gap:16px;will-change:transform}
+  .col img{width:100%;border-radius:14px;filter:saturate(1.03);transition:transform .5s,filter .5s}
+  .col img:hover{transform:scale(1.03);filter:saturate(1.15)}
+  @media(max-width:760px){.cols{grid-template-columns:1fr 1fr}.col:nth-child(3){display:none}}
+
+  /* ---------- REVIEWS (featured) ---------- */
+  .reviews{background:var(--berbere);color:#fff;padding:120px 0;text-align:center}
+  .reviews .stars{color:var(--amber);letter-spacing:5px;font-size:1.3rem;margin-bottom:22px}
+  .reviews blockquote{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3.4vw,2.5rem);line-height:1.28;max-width:24ch;margin:0 auto 26px}
+  .reviews .who{font-weight:600;opacity:.92}
+  .reviews .rate{margin-top:30px;display:inline-flex;align-items:center;gap:12px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.18);padding:12px 22px;border-radius:999px;font-weight:600}
+  .reviews .rate b{font-family:var(--display);font-weight:400;color:var(--amber);font-size:1.1rem}
+
+  /* ---------- VISIT ---------- */
+  .visit{background:var(--ink);color:var(--cream);padding:124px 0}
+  .visit-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:54px;align-items:stretch}
+  .visit h2{margin:12px 0 22px}
+  .hours{list-style:none;margin:8px 0 28px}
+  .hours li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:.98rem}
+  .visit .addr{color:rgba(244,236,219,.82);margin-bottom:8px}
+  .map{border-radius:16px;overflow:hidden;min-height:380px;border:1px solid var(--line)}
+  .map iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(.2) contrast(1.04)}
+  @media(max-width:820px){.visit-grid{grid-template-columns:1fr;gap:34px}}
+
+  /* ---------- CTA + FOOTER ---------- */
+  .cta{background:var(--gold);color:var(--ink);text-align:center;padding:114px 0}
+  .cta h2{font-size:clamp(2rem,5vw,3.4rem);max-width:20ch;margin:0 auto 26px}
+  .cta .btn-solid{background:var(--ink);color:#fff}
+  footer{background:var(--ink);color:rgba(244,236,219,.72);padding:58px 0 40px;font-size:.92rem}
+  .foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:28px;align-items:center}
+  .foot-grid .brand{color:var(--cream);font-family:var(--display);font-size:1.3rem}
+  .demo-note{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-size:.82rem;opacity:.62;text-align:center;line-height:1.6}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal,.clip{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
+    html{scroll-behavior:auto}
+    #bean-canvas{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 5V2"/><path d="M8 13h8"/><path d="M12 9v8"/></svg>
+        <span>Zagwe's<small>Ethiopian &amp; Eritrean · Eugene, OR</small></span>
+      </div>
+      <div class="nav-links">
+        <a href="#story">Our Story</a><a href="#how">The Table</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#visit">Find Us</a>
+      </div>
+      <a class="nav-cta" href="tel:+14583197061">Call (458) 319-7061</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#story">Our Story</a>
+    <a href="#how">The Table</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#visit">Find Us</a>
+    <a class="m-cta" href="tel:+14583197061">Call (458) 319-7061</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-photo" id="heroPhoto"></div>
+  <canvas id="bean-canvas"></canvas>
+  <div class="hero-glow" id="heroGlow"></div>
+  <div class="hero-content" id="heroContent">
+    <div class="wrap">
+      <span class="kicker">Eaten with your hands, together —</span>
+      <h1><span class="word">Ethiopia</span> <span class="word"><em>&amp;</em></span> <span class="word"><em>Eritrea,</em></span> <span class="word">on</span> <span class="word"><em>injera.</em></span></h1>
+      <p>Zagwe's is a family-run Ethiopian &amp; Eritrean kitchen in Eugene's Whiteaker —
+        berbere-braised doro wat, sizzling tibs, silky shiro, and vegetarian combos, all
+        served family-style on house-made injera. And coffee from the country that gave it
+        to the world.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#menu">See the menu</a>
+        <a class="btn btn-line" href="#visit">Hours &amp; directions →</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><span class="line"></span></div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><div class="n" data-count="3" data-suffix=" yrs">0</div><div class="l">As a food cart first</div></div>
+    <div class="stat"><div class="n">Injera</div><div class="l">Made in-house</div></div>
+    <div class="stat"><div class="n">Family</div><div class="l">Owned &amp; run</div></div>
+    <div class="stat"><div class="n">Buna</div><div class="l">Coffee from the source</div></div>
+  </div>
+</section>
+
+<div class="tibeb" aria-hidden="true"></div>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="wrap story-grid">
+    <div class="clip">
+      <img id="storyImg" src="https://images.unsplash.com/photo-1576685880864-50b3b35f1c55?auto=format&fit=crop&w=1100&q=80" alt="A traditional Ethiopian coffee ceremony with a jebena and cups" />
+      <div class="story-tag"><b>Whiteaker</b><span>Eugene, OR</span></div>
+    </div>
+    <div>
+      <span class="eyebrow reveal">Our Story</span>
+      <h2 class="reveal d1">From a food cart to a dream, on injera.</h2>
+      <p class="reveal d2">Paolos and Eden Kidanemariam ran the beloved Makeda's Cuisine food cart for
+        nearly three years before a regular's nudge turned into Zagwe's — their first brick-and-mortar,
+        in Eugene's Whiteaker neighborhood.</p>
+      <p class="reveal d2">"This was our dream — from nothing to this," Eden said. Everything comes out
+        family-style on house-made injera, eaten the traditional way: with your hands, together.
+        <span class="script">Welcome to the table.</span></p>
+      <a class="btn btn-solid reveal d3" style="background:var(--green-2)" href="#menu">See the menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- PINNED SCROLLYTELLING -->
+<section class="scrolly" id="how">
+  <div class="pin">
+    <div class="scrolly-media" id="scrollyMedia">
+      <img class="on" data-i="0" src="https://images.unsplash.com/photo-1593787614887-004b2ffb0057?auto=format&fit=crop&w=1300&q=80" alt="Stews served with flatbread" />
+      <img data-i="1" src="https://images.unsplash.com/photo-1591386767153-987783380885?auto=format&fit=crop&w=1300&q=80" alt="A rich, berbere-red Ethiopian stew" />
+      <img data-i="2" src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=1300&q=80" alt="Coffee beans roasting over a flame" />
+      <div class="scrolly-veil"></div>
+    </div>
+    <div class="scrolly-caption" id="scrollyCaption">
+      <div class="step on" data-i="0"><div class="num">First —</div><h3>The plate is the bread.</h3><p>Spongy, tangy injera is the plate, the utensil, and the table. Tear a piece and scoop — no fork required.</p></div>
+      <div class="step" data-i="1"><div class="num">Then —</div><h3>Doro wat &amp; tibs.</h3><p>Berbere-braised chicken, sizzling beef and lamb tibs, and tri-tip in spiced clarified butter — spooned right onto the injera.</p></div>
+      <div class="step" data-i="2"><div class="num">And —</div><h3>The buna ceremony.</h3><p>Ethiopia is the birthplace of coffee — beans roasted, ground, and brewed right at the table. Stay a while.</p></div>
+    </div>
+    <div class="scrolly-progress" id="scrollyProgress"></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow reveal">The Menu</span>
+      <h2 class="reveal d1">Served family-style, on injera.</h2>
+      <p class="reveal d2">A taste of the table — meat, vegetarian, and everything for sharing. Combos come piled on injera, with extra to scoop. Call ahead for today's plates.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-sub reveal"><span>From the Mitad</span></div>
+      <div class="dish reveal"><div class="top"><h3>Doro Wat <span class="tag">The classic</span></h3></div><p>Chicken braised in berbere with a hard-boiled egg — deep, spiced, and rich.</p></div>
+      <div class="dish reveal d1"><div class="top"><h3>Beef Tibs</h3></div><p>Sautéed beef with onion, jalapeño &amp; rosemary, served sizzling.</p></div>
+      <div class="dish reveal"><div class="top"><h3>Lamb Tibs</h3></div><p>Tender lamb, seared hot with aromatics.</p></div>
+      <div class="dish reveal d1"><div class="top"><h3>Tri-Tip in Niter Kibbeh <span class="tag">House special</span></h3></div><p>Medium-rare tri-tip in spiced clarified butter — a Zagwe's signature.</p></div>
+      <div class="dish reveal"><div class="top"><h3>Mushroom Tibs</h3></div><p>The vegetarian tibs — sautéed and savory.</p></div>
+      <div class="dish reveal d1"><div class="top"><h3>Sambussa</h3></div><p>Crisp pastry pockets filled with spiced lentils or beef.</p></div>
+
+      <div class="menu-sub reveal"><span>Vegetarian &amp; Combinations</span></div>
+      <div class="dish reveal"><div class="top"><h3>Shiro</h3></div><p>Silky, spiced chickpea stew — pure comfort on injera.</p></div>
+      <div class="dish reveal d1"><div class="top"><h3>Misir Wat</h3></div><p>Red-lentil stew simmered in berbere.</p></div>
+      <div class="dish reveal"><div class="top"><h3>Gomen</h3></div><p>Tender collard greens, garlicky and bright.</p></div>
+      <div class="dish reveal d1"><div class="top"><h3>Vegetarian Combination <span class="tag">Made to share</span></h3></div><p>A little of everything, piled on injera — built for the table.</p></div>
+
+      <div class="menu-sub reveal"><span>To Sip</span></div>
+      <div class="dish reveal"><div class="top"><h3>Tej <span class="tag">House-made</span></h3></div><p>Ethiopian honey wine, made in-house — sweet and bright.</p></div>
+      <div class="dish reveal d1"><div class="top"><h3>Ethiopian Coffee</h3></div><p>Roasted, ground &amp; brewed the traditional way — the buna.</p></div>
+    </div>
+    <p class="menu-note reveal">Served family-style on house-made injera. Call <a href="tel:+14583197061" style="color:var(--amber)">(458) 319-7061</a> for today's combos, vegetarian options, and hours.</p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="feats" id="feats">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow reveal" style="color:var(--amber)">Why It's the Real Thing</span>
+      <h2 class="reveal d1">Three years of practice before the doors opened.</h2>
+      <p class="reveal d2">From a Whiteaker food cart to your table. (Move your cursor over the cards.)</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal"><div class="num">01</div><h3>From the Makeda's cart</h3><p>Nearly three years perfecting the food on the street before the brick-and-mortar ever opened.</p></div>
+      <div class="feat reveal d1"><div class="num">02</div><h3>Eaten the traditional way</h3><p>Family-style on house-made injera — torn, scooped, and shared, with your hands, together.</p></div>
+      <div class="feat reveal d2"><div class="num">03</div><h3>Coffee from the source</h3><p>Ethiopia gave the world coffee. Here it's roasted and brewed the way it's meant to be — the buna.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow reveal">Gallery</span><h2 class="reveal d1" style="margin-top:12px">Come hungry.</h2></div>
+    <div class="cols">
+      <div class="col" data-speed="0.06">
+        <img src="https://images.unsplash.com/photo-1765338915553-6e02fe63ff4f?auto=format&fit=crop&w=800&q=80" alt="A colorful Ethiopian injera platter" loading="lazy" />
+        <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=800&q=80" alt="Roasted coffee beans" loading="lazy" />
+        <img src="https://images.unsplash.com/photo-1494314671902-399b18174975?auto=format&fit=crop&w=800&q=80" alt="A cup of freshly brewed coffee" loading="lazy" />
+      </div>
+      <div class="col" data-speed="-0.05" style="margin-top:38px">
+        <img src="https://images.unsplash.com/photo-1593787615108-0f266e864866?auto=format&fit=crop&w=800&q=80" alt="Clay bowls of stew with injera" loading="lazy" />
+        <img src="https://images.unsplash.com/photo-1422207109431-97544339f995?auto=format&fit=crop&w=800&q=80" alt="A pile of dark-roasted coffee beans" loading="lazy" />
+        <img src="https://images.unsplash.com/photo-1537130508299-46ab547b4be3?auto=format&fit=crop&w=800&q=80" alt="Coffee beans in a roaster" loading="lazy" />
+      </div>
+      <div class="col" data-speed="0.09">
+        <img src="https://images.unsplash.com/photo-1526016650454-68a6f488910a?auto=format&fit=crop&w=800&q=80" alt="A spread of small Ethiopian dishes" loading="lazy" />
+        <img src="https://images.unsplash.com/photo-1616633518867-be9d585387bb?auto=format&fit=crop&w=800&q=80" alt="Coffee being poured" loading="lazy" />
+        <img src="https://images.unsplash.com/photo-1619109937335-fb37203a4554?auto=format&fit=crop&w=800&q=80" alt="A slow pour-over coffee" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="stars reveal">★★★★★</div>
+    <blockquote class="reveal d1">"This was our dream — from nothing to this. Having a restaurant, even this small, for us this is a huge event."</blockquote>
+    <div class="who reveal d2">— Eden Kidanemariam, owner</div>
+    <div class="rate reveal d2"><b>Eugene's home</b> <span>for authentic Ethiopian &amp; Eritrean · Whiteaker</span></div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="wrap visit-grid">
+    <div>
+      <span class="eyebrow reveal" style="color:var(--amber)">Find Us</span>
+      <h2 class="reveal d1">Come share a platter.</h2>
+      <p class="addr reveal d1">255 Madison St<br/>Eugene, OR 97402 · Whiteaker</p>
+      <ul class="hours reveal d2">
+        <li><span>Monday – Friday</span><b>11:00am – 3:00pm</b></li>
+        <li><span>Saturday &amp; Sunday</span><b>Call ahead</b></li>
+      </ul>
+      <p class="reveal d2" style="color:rgba(244,236,219,.62);font-size:.9rem;margin:-8px 0 22px">A quick call confirms today's hours and combos — and whether the coffee ceremony is on.</p>
+      <div class="hero-actions reveal d3" style="margin-top:0">
+        <a class="btn btn-solid" href="tel:+14583197061">Call (458) 319-7061</a>
+        <a class="btn btn-line" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Zagwe%27s+Restaurant+Eugene+OR">Get directions →</a>
+      </div>
+    </div>
+    <div class="map reveal d1">
+      <iframe title="Map to Zagwe's Restaurant, Eugene" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Zagwe%27s+Restaurant,+Eugene,+OR&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<div class="tibeb" aria-hidden="true"></div>
+
+<section class="cta"><div class="wrap"><h2 class="reveal">Pull up a chair and eat with your hands. Welcome to Zagwe's.</h2><a class="btn btn-solid reveal d1" href="tel:+14583197061">Call (458) 319-7061</a></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="brand">Zagwe's Restaurant</div>
+      <div>255 Madison St · Eugene, OR 97402 · <a href="tel:+14583197061" style="color:var(--amber)">(458) 319-7061</a></div>
+      <div style="display:flex;gap:18px"><a target="_blank" rel="noopener" href="https://www.facebook.com/zagwesrestaurant/">Facebook</a><a href="#menu">Menu</a><a href="#visit">Directions</a></div>
+    </div>
+    <div class="demo-note">Independent concept site for Zagwe's Restaurant, built from public information. Food photography is illustrative (via Unsplash). Name, owners, phone, hours, and the quote are drawn from public listings and press (att.com / Yelp). Zagwe's has operated at more than one Whiteaker address (Blair Blvd / Madison St) — please confirm the current address, hours, and menu before publishing.</div>
+  </div>
+</footer>
+
+<script type="module">
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+
+  let tmx=0, tmy=0, mouseX=innerWidth/2, mouseY=innerHeight/2, heroVisible=true;
+  addEventListener('pointermove', e=>{
+    tmx=e.clientX/innerWidth-.5; tmy=e.clientY/innerHeight-.5;
+    mouseX=e.clientX; mouseY=e.clientY;
+  }, {passive:true});
+
+  const hdr = document.getElementById('hdr');
+  addEventListener('scroll', ()=>hdr.classList.toggle('solid', scrollY>40), {passive:true});
+
+  const navToggle=document.getElementById('navToggle');
+  if(navToggle){
+    const setOpen=(open)=>{hdr.classList.toggle('menu-open',open);navToggle.setAttribute('aria-expanded',open);navToggle.setAttribute('aria-label',open?'Close menu':'Open menu');};
+    navToggle.addEventListener('click',()=>setOpen(!hdr.classList.contains('menu-open')));
+    document.querySelectorAll('#mobileMenu a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
+  }
+
+  if(!reduce && 'IntersectionObserver' in window){
+    const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.16,rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  } else { document.querySelectorAll('.reveal,.clip').forEach(el=>el.classList.add('in')); }
+
+  const statObs=new IntersectionObserver((es)=>es.forEach(e=>{
+    if(!e.isIntersecting) return; statObs.unobserve(e.target);
+    const el=e.target, end=+el.dataset.count, suf=el.dataset.suffix||'', dur=1400, t0=performance.now();
+    if(isNaN(end)) return;
+    if(reduce){el.textContent=end.toLocaleString()+suf;return;}
+    (function tick(now){const p=clamp((now-t0)/dur,0,1);const eased=1-Math.pow(1-p,3);
+      el.textContent=Math.round(end*eased).toLocaleString()+suf; if(p<1)requestAnimationFrame(tick);})(t0);
+  }),{threshold:.5});
+  document.querySelectorAll('.stat .n').forEach(el=>statObs.observe(el));
+
+  const heroPhoto=document.getElementById('heroPhoto');
+  const heroContent=document.getElementById('heroContent');
+  const words=[...document.querySelectorAll('.hero h1 .word')];
+  const storyImg=document.getElementById('storyImg');
+  const clips=[...document.querySelectorAll('.clip')];
+  const cols=[...document.querySelectorAll('.gallery .col')];
+  const scrolly=document.getElementById('how');
+  const scMedia=document.getElementById('scrollyMedia');
+  const scImgs=[...document.querySelectorAll('.scrolly-media img[data-i]')];
+  const scSteps=[...document.querySelectorAll('.scrolly-caption .step')];
+  const scProg=document.getElementById('scrollyProgress');
+  let vh=innerHeight, ticking=false;
+
+  function frame(){
+    const y=scrollY;
+    clips.forEach(cl=>{if(!cl.classList.contains('in')){const r=cl.getBoundingClientRect();if(r.top<vh*0.85&&r.bottom>0)cl.classList.add('in');}});
+    const hp=clamp(y/vh,0,1);
+    heroPhoto.style.transform=`translate3d(0,${y*0.22}px,0) scale(1.08)`;
+    heroContent.style.transform=`translate3d(0,${y*0.3}px,0)`;
+    heroContent.style.opacity=`${1-hp*1.15}`;
+    words.forEach((w,i)=>{const d=hp*(1+i*0.18); w.style.transform=`translateY(${-d*60}px)`; w.style.opacity=`${1-d*0.9}`;});
+
+    if(storyImg){const r=storyImg.getBoundingClientRect();const c=(r.top+r.height/2-vh/2)/vh; storyImg.style.transform=`translate3d(0,${c*-40}px,0) scale(1.12)`;}
+
+    cols.forEach(col=>{const sp=+col.dataset.speed||0; const r=col.getBoundingClientRect(); const c=(r.top+r.height/2-vh/2); col.style.transform=`translate3d(0,${c*sp}px,0)`;});
+
+    if(scrolly){
+      const r=scrolly.getBoundingClientRect();
+      const total=scrolly.offsetHeight-vh;
+      const p=clamp(-r.top/total,0,1);
+      scProg.style.width=(p*100)+'%';
+      const w=58+p*46;
+      scMedia.style.width=`min(${w}vw, 1340px)`;
+      scMedia.style.height=`${74+p*26}vh`;
+      scMedia.style.borderRadius=`${28-p*28}px`;
+      scMedia.style.transform=`translateY(${(0.5-p)*40}px) scale(${0.96+p*0.06})`;
+      const idx=clamp(Math.floor(p*3),0,2);
+      scImgs.forEach(im=>im.classList.toggle('on',+im.dataset.i===idx));
+      scSteps.forEach(st=>st.classList.toggle('on',+st.dataset.i===idx));
+    }
+    ticking=false;
+  }
+  function tick(){if(!ticking){ticking=true;requestAnimationFrame(frame);}}
+  if(!reduce){frame();addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{vh=innerHeight;tick();},{passive:true});}
+
+  /* ---- Live 3D coffee-bean field in the hero (Ethiopia = home of coffee) — runs on mobile too ---- */
+  if(!reduce){
+    requestIdleCallback ? requestIdleCallback(initBeans) : setTimeout(initBeans,300);
+  }
+  async function initBeans(){
+    let THREE, RoomEnvironment;
+    try{
+      THREE=await import('three');
+      ({RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js'));
+    }
+    catch(err){ console.warn('three load failed',err); return; }
+
+    const canvas=document.getElementById('bean-canvas');
+    const coarse=matchMedia('(pointer:coarse)').matches;   // phone/tablet → lighter 3D
+    const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio, coarse?1.25:1.5));
+    renderer.outputColorSpace=THREE.SRGBColorSpace;
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=0.85;
+    const scene=new THREE.Scene();
+    scene.fog=new THREE.FogExp2(0x140c06,0.062);
+    const cam=new THREE.PerspectiveCamera(50,1,0.1,100); cam.position.set(0,0,9);
+
+    const pmrem=new THREE.PMREMGenerator(renderer);
+    scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+
+    const dir=new THREE.DirectionalLight(0xffe7bf,0.6); dir.position.set(4,6,5); scene.add(dir);
+    scene.add(new THREE.HemisphereLight(0xf0d9b0,0x140c06,0.32));
+
+    // realistic coffee-bean geometry: an ellipsoid with a seam carved down one face
+    const geo=new THREE.SphereGeometry(0.5,48,32);
+    {
+      const p=geo.attributes.position, v=new THREE.Vector3();
+      for(let i=0;i<p.count;i++){
+        v.fromBufferAttribute(p,i);
+        v.x*=1.0; v.y*=0.6; v.z*=0.44;
+        if(v.z<0){ v.z+=Math.exp(-(v.y*v.y)/0.012)*0.15; }
+        p.setXYZ(i,v.x,v.y,v.z);
+      }
+      geo.computeVertexNormals();
+    }
+    const mat=new THREE.MeshPhysicalMaterial({roughness:.62,metalness:0,clearcoat:.16,clearcoatRoughness:.7});
+    const N=coarse?22:34;
+    const mesh=new THREE.InstancedMesh(geo,mat,N);
+    const browns=[0x3f2616,0x5a3320,0x2e1b0f,0x6e4326,0x241509,0x7a4f2c];
+    const dummy=new THREE.Object3D(); const beans=[];
+    for(let i=0;i<N;i++){
+      const B={ x:(Math.random()-.5)*14, y:(Math.random()-.5)*12, z:(Math.random()-.5)*7,
+        rx:Math.random()*Math.PI, ry:Math.random()*Math.PI, rz:Math.random()*Math.PI,
+        sp:0.1+Math.random()*0.3, drift:0.2+Math.random()*0.5, ph:Math.random()*6.28,
+        sc:0.3+Math.random()*0.62, ox:0, oy:0 };
+      beans.push(B);
+      mesh.setColorAt(i,new THREE.Color(browns[i%browns.length]));
+    }
+    scene.add(mesh);
+
+    const group=new THREE.Group(); group.add(mesh); scene.add(group);
+    let mx=0,my=0;
+
+    function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+    resize(); addEventListener('resize',resize,{passive:true});
+    canvas.classList.add('ready');
+
+    const clock=new THREE.Clock();
+    const heroEl=document.getElementById('top');
+    new IntersectionObserver(es=>es.forEach(e=>heroVisible=e.isIntersecting)).observe(heroEl);
+
+    const STIR=3.2;   // cursor stirs the beans like the buna roasting pan
+    function loop(){
+      requestAnimationFrame(loop);
+      if(!heroVisible) return;
+      const t=clock.getElapsedTime();
+      mx+=(tmx-mx)*0.05; my+=(tmy-my)*0.05;
+      const sp=clamp(scrollY/vh,0,1);
+      const fovR=cam.fov*Math.PI/180, halfH=Math.tan(fovR/2)*cam.position.z, halfW=halfH*cam.aspect;
+      const cuX=(tmx*2)*halfW, cuY=(-tmy*2)*halfH, R2=STIR*STIR;
+      for(let i=0;i<N;i++){
+        const B=beans[i];
+        const baseX=B.x+Math.sin(t*B.drift+B.ph)*0.6;
+        const baseY=B.y+Math.cos(t*B.drift*0.8+B.ph)*0.6 - sp*5;
+        let dx=baseX-cuX, dy=baseY-cuY, d2=dx*dx+dy*dy, infl=0, desX=0, desY=0;
+        if(d2<R2){
+          const d=Math.sqrt(d2)||0.001; infl=1-d/STIR;
+          const nx=dx/d, ny=dy/d, e=infl*infl;
+          desX=(nx*0.7 - ny*1.6)*e;
+          desY=(ny*0.7 + nx*1.6)*e;
+        }
+        B.ox+=(desX-B.ox)*0.12; B.oy+=(desY-B.oy)*0.12;
+        dummy.position.set(baseX+B.ox, baseY+B.oy, B.z);
+        const spin=B.sp+infl*1.6;
+        dummy.rotation.set(B.rx+t*spin, B.ry+t*spin*0.7, B.rz+t*spin*0.5);
+        const sc=B.sc*(1-sp*0.85)*(1+infl*0.4);
+        dummy.scale.setScalar(Math.max(0.02,sc));
+        dummy.updateMatrix(); mesh.setMatrixAt(i,dummy.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate=true;
+      group.rotation.y=mx*0.35; group.rotation.x=my*0.28;
+      cam.position.z=9+sp*5;
+      renderer.render(scene,cam);
+    }
+    loop();
+  }
+
+  if(!reduce){
+    const glow=document.getElementById('heroGlow'), hero=document.getElementById('top');
+    let gx=mouseX, gy=mouseY;
+    hero.addEventListener('pointerenter',()=>glow.style.opacity='1');
+    hero.addEventListener('pointerleave',()=>glow.style.opacity='0');
+    (function glowLoop(){
+      requestAnimationFrame(glowLoop);
+      if(!heroVisible) return;
+      gx+=(mouseX-gx)*0.14; gy+=(mouseY-gy)*0.14;
+      glow.style.transform=`translate3d(${gx-260}px,${gy-260}px,0)`;
+    })();
+  }
+
+  document.querySelectorAll('.feat').forEach(card=>{
+    card.addEventListener('pointermove',e=>{
+      const r=card.getBoundingClientRect();
+      card.style.setProperty('--mx',(e.clientX-r.left)+'px');
+      card.style.setProperty('--my',(e.clientY-r.top)+'px');
+    },{passive:true});
+  });
+</script>
+</body>
+</html>
